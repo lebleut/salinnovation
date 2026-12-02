@@ -8,6 +8,7 @@ import logo from "../../../public/images/logo.png";
 const navItems = [
     { href: "/", label: "Home", exact: true },
     { href: "/products", label: "Products" },
+    { href: "/blog", label: "Blog" },
     { href: "/contact-us", label: "Contact Us" },
 ];
 
