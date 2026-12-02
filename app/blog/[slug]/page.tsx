@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import MarkdownContent from "@/src/components/blog/markdown-content";
-import { formatPostDate, getAllPosts, getPostBySlug, getReadingTime } from "@/src/lib/blog";
+import { getAllPosts, getPostBySlug } from "@/src/lib/blog";
+import { formatPostDate } from "@/src/lib/blog-utils";
 
 interface BlogPostPageProps {
     params: {
@@ -72,7 +73,7 @@ function BlogPostPage({ params }: BlogPostPageProps) {
                         ·
                     </Typography>
                     <Typography variant="body2" color="text.secondary" fontWeight={300}>
-                        {getReadingTime(post)}
+                        {post.readingTime}
                     </Typography>
                     {post.author && (
                         <>

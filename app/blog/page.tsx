@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Stack, Typography } from "@mui/material";
 import type { Metadata } from "next";
 import BlogList from "@/src/components/blog/blog-list";
-import { getAllPosts, getAllTags } from "@/src/lib/blog";
+import { getAllPostMeta, getAllTags } from "@/src/lib/blog";
 
 export const metadata: Metadata = {
     title: "Developer Blog | SALI Innovation",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 function BlogPage() {
-    const posts = getAllPosts();
+    const posts = getAllPostMeta();
     const tags = getAllTags();
 
     return (

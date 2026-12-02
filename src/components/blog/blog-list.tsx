@@ -3,11 +3,11 @@
 import { Box, Chip, Link as MuiLink, Stack, Typography } from "@mui/material";
 import NextLink from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { formatPostDate, getReadingTime } from "@/src/lib/blog";
-import type { BlogPost } from "@/src/types/blog";
+import { formatPostDate } from "@/src/lib/blog-utils";
+import type { BlogPostMeta } from "@/src/types/blog";
 
 interface BlogListProps {
-    posts: BlogPost[];
+    posts: BlogPostMeta[];
     tags: string[];
 }
 
@@ -113,7 +113,7 @@ function BlogList({ posts, tags }: BlogListProps) {
                                         ·
                                     </Typography>
                                     <Typography variant="caption" color="text.secondary">
-                                        {getReadingTime(post)}
+                                        {post.readingTime}
                                     </Typography>
                                     {post.author && (
                                         <>
