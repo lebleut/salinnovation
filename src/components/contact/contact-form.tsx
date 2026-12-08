@@ -1,14 +1,5 @@
 "use client";
 
-import {
-    Alert,
-    Box,
-    Button,
-    CircularProgress,
-    Stack,
-    TextField,
-    Typography,
-} from "@mui/material";
 import { FormEvent, useState } from "react";
 
 type FormState = {
@@ -61,18 +52,18 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
             const data = (await response.json()) as { error?: string; success?: boolean };
 
             if (!response.ok) {
-                throw new Error(data.error ?? "Unable to send your message.");
+                throw new Error(data.error ?? "Impossible d’envoyer votre message.");
             }
 
             setForm(initialFormState);
             setFeedback({
                 type: "success",
-                message: "Your message has been sent. We'll get back to you soon.",
+                message: "Message envoyé. Nous vous répondrons rapidement.",
             });
         } catch (error) {
             setFeedback({
                 type: "error",
-                message: error instanceof Error ? error.message : "Unable to send your message.",
+                message: error instanceof Error ? error.message : "Impossible d’envoyer votre message.",
             });
         } finally {
             setIsSubmitting(false);
@@ -80,141 +71,94 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
     };
 
     return (
-        <Box
-            component="form"
-            onSubmit={handleSubmit}
-            noValidate
-            sx={{
-                border: "1px solid",
-                borderColor: "divider",
-                borderRadius: 2,
-                p: { xs: 3, sm: 4 },
-            }}
-        >
-            <Stack spacing={3}>
-                <Stack spacing={1}>
-                    <Typography variant="h3" fontWeight={300} lineHeight={1.2}>
-                        Contact Us
-                    </Typography>
-                    <Typography color="text.secondary" fontWeight={300}>
-                        Send us a message and we&apos;ll reply to{" "}
-                        <Box component="span" sx={{ color: "text.primary" }}>
-                            jamel@salinnovation.com
-                        </Box>
-                        .
-                    </Typography>
-                </Stack>
+        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            {feedback && (
+                <div
+                    className={`form-feedback ${feedback.type === "success" ? "form-feedback--ok" : "form-feedback--err"}`}
+                    role="status"
+                >
+                    {feedback.message}
+                </div>
+            )}
 
-                {feedback && (
-                    <Alert severity={feedback.type === "success" ? "success" : "error"}>{feedback.message}</Alert>
-                )}
-
-                <Stack spacing={2.5}>
-                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                        <TextField
-                            label="Name"
-                            name="name"
-                            value={form.name}
-                            onChange={updateField("name")}
-                            required
-                            fullWidth
-                            autoComplete="name"
-                            disabled={isSubmitting}
-                        />
-                        <TextField
-                            label="Email"
-                            name="email"
-                            type="email"
-                            value={form.email}
-                            onChange={updateField("email")}
-                            required
-                            fullWidth
-                            autoComplete="email"
-                            disabled={isSubmitting}
-                        />
-                    </Stack>
-
-                    <TextField
-                        label="Subject"
-                        name="subject"
-                        value={form.subject}
-                        onChange={updateField("subject")}
+            <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))" }}>
+                <label>
+                    Nom
+                    <input
+                        name="name"
+                        value={form.name}
+                        onChange={updateField("name")}
                         required
-                        fullWidth
+                        autoComplete="name"
                         disabled={isSubmitting}
                     />
-
-                    <TextField
-                        label="Message"
-                        name="message"
-                        value={form.message}
-                        onChange={updateField("message")}
+                </label>
+                <label>
+                    E-mail
+                    <input
+                        name="email"
+                        type="email"
+                        value={form.email}
+                        onChange={updateField("email")}
                         required
-                        fullWidth
-                        multiline
-                        minRows={5}
+                        autoComplete="email"
                         disabled={isSubmitting}
                     />
+                </label>
+            </div>
 
-                    <Box
-                        aria-hidden
-                        sx={{
-                            position: "absolute",
-                            left: "-9999px",
-                            width: 1,
-                            height: 1,
-                            overflow: "hidden",
-                        }}
-                    >
-                        <TextField
-                            label="Company"
-                            name="company"
-                            value={form.company}
-                            onChange={updateField("company")}
-                            tabIndex={-1}
-                            autoComplete="off"
-                        />
-                    </Box>
-                </Stack>
+            <label>
+                Sujet
+                <input
+                    name="subject"
+                    value={form.subject}
+                    onChange={updateField("subject")}
+                    required
+                    disabled={isSubmitting}
+                />
+            </label>
 
-                <Stack spacing={1.5}>
-                    <Box>
-                        <Button
-                            type="submit"
-                            variant="contained"
-                            disabled={isSubmitting || !recaptchaReady}
-                            sx={{ minWidth: 160, fontWeight: 500 }}
-                        >
-                            {isSubmitting ? <CircularProgress size={22} color="inherit" /> : "Send message"}
-                        </Button>
-                    </Box>
+            <label>
+                Message
+                <textarea
+                    name="message"
+                    value={form.message}
+                    onChange={updateField("message")}
+                    required
+                    rows={6}
+                    disabled={isSubmitting}
+                />
+            </label>
 
-                    <Typography variant="caption" color="text.secondary" fontWeight={300} lineHeight={1.5}>
-                        This site is protected by reCAPTCHA and the Google{" "}
-                        <Box
-                            component="a"
-                            href="https://policies.google.com/privacy"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            sx={{ color: "inherit", textDecoration: "underline" }}
-                        >
-                            Privacy Policy
-                        </Box>{" "}
-                        and{" "}
-                        <Box
-                            component="a"
-                            href="https://policies.google.com/terms"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            sx={{ color: "inherit", textDecoration: "underline" }}
-                        >
-                            Terms of Service
-                        </Box>{" "}
-                        apply.
-                    </Typography>
-                </Stack>
-            </Stack>
-        </Box>
+            <div className="honeypot" aria-hidden>
+                <label>
+                    Company
+                    <input
+                        name="company"
+                        value={form.company}
+                        onChange={updateField("company")}
+                        tabIndex={-1}
+                        autoComplete="off"
+                    />
+                </label>
+            </div>
+
+            <button type="submit" className="btn btn-primary" disabled={isSubmitting || !recaptchaReady}>
+                {isSubmitting ? "Envoi…" : "Envoyer"}
+            </button>
+
+            <p className="form-note">
+                Ce site est protégé par reCAPTCHA.{" "}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Confidentialité
+                </a>{" "}
+                et{" "}
+                <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
+                    Conditions
+                </a>{" "}
+                Google.
+            </p>
+        </form>
     );
 }
 

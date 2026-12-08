@@ -1,46 +1,37 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "@fontsource/roboto/300.css";
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
-import "@fontsource/roboto/700.css";
+import { Manrope, Syne } from "next/font/google";
 import "./globals.css";
-import { Box, Divider, Stack, SxProps } from "@mui/material";
 import Header from "@/src/components/header/header";
 import Footer from "@/src/components/footer/footer";
-import AppThemeProvider from "@/src/components/theme/theme-provider";
-import { Analytics } from "@vercel/analytics/next"
+import RevealInit from "@/src/components/motion/reveal-init";
+import { Analytics } from "@vercel/analytics/next";
 
-
-const geistSans = localFont({
-    src: "./fonts/GeistVF.woff",
-    variable: "--font-geist-sans",
-    weight: "100 900",
+const syne = Syne({
+    subsets: ["latin"],
+    variable: "--font-syne",
+    display: "swap",
+    weight: ["600", "700", "800"],
 });
-const geistMono = localFont({
-    src: "./fonts/GeistMonoVF.woff",
-    variable: "--font-geist-mono",
-    weight: "100 900",
+
+const manrope = Manrope({
+    subsets: ["latin"],
+    variable: "--font-manrope",
+    display: "swap",
+    weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-    title: "SALI Innovation",
-    description: "Take your App to the Next Level of innovation",
+    title: {
+        default: "SALI Innovation",
+        template: "%s | SALI Innovation",
+    },
+    description:
+        "SALI Innovation conçoit des produits numériques utiles — apps familiales et outils WordPress — avec une UX claire et une exécution soignée.",
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
-    const mainStyle: SxProps = {
-        maxWidth: "1200px",
-        marginRight: "auto",
-        marginLeft: "auto",
-        p: "0rem 1rem 1rem 1rem",
-    };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en">
+        <html lang="fr">
             <head>
                 <script async src={`https://www.googletagmanager.com/gtag/js?id=G-KP2TV9NQZH`} />
                 <script
@@ -49,26 +40,18 @@ export default function RootLayout({
                         window.dataLayer = window.dataLayer || [];
                         function gtag(){dataLayer.push(arguments);}
                         gtag('js', new Date());
-
                         gtag('config', 'G-KP2TV9NQZH');
                         `,
                     }}
                 />
             </head>
-            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                <AppThemeProvider>
-                    <Stack direction={"column"} spacing={2} minHeight={"100vh"} justifyContent={"space-between"} sx={mainStyle}>
-                        <Stack direction={"column"} spacing={0}>
-                            <Box>
-                                <Header />
-                                <Divider orientation="horizontal" flexItem />
-                            </Box>
-
-                            <Box>{children}</Box>
-                        </Stack>
-                        <Footer />
-                    </Stack>
-                </AppThemeProvider>
+            <body className={`${syne.variable} ${manrope.variable}`}>
+                <div className="site-shell">
+                    <Header />
+                    <main className="site-main">{children}</main>
+                    <Footer />
+                </div>
+                <RevealInit />
                 <Analytics />
             </body>
         </html>

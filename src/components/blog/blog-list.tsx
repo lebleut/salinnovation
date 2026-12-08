@@ -1,7 +1,6 @@
 "use client";
 
-import { Box, Chip, Link as MuiLink, Stack, Typography } from "@mui/material";
-import NextLink from "next/link";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { formatPostDate } from "@/src/lib/blog-utils";
 import type { BlogPostMeta } from "@/src/types/blog";
@@ -17,12 +16,10 @@ function BlogList({ posts, tags }: BlogListProps) {
     const activeTag = searchParams?.get("tag") ?? null;
 
     const filteredPosts = activeTag
-        ? posts.filter((post) =>
-              post.tags.some((t) => t.toLowerCase() === activeTag.toLowerCase())
-          )
+        ? posts.filter((post) => post.tags.some((t) => t.toLowerCase() === activeTag.toLowerCase()))
         : posts;
 
-    const handleSelectTag = (tag: string | null) => {
+    const selectTag = (tag: string | null) => {
         if (!tag || (activeTag && activeTag.toLowerCase() === tag.toLowerCase())) {
             router.push("/blog", { scroll: false });
         } else {
@@ -31,167 +28,71 @@ function BlogList({ posts, tags }: BlogListProps) {
     };
 
     return (
-        <Stack spacing={4}>
+        <div>
             {tags.length > 0 && (
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center">
-                    <Chip
-                        label="All"
-                        size="small"
-                        clickable
-                        onClick={() => handleSelectTag(null)}
-                        color={!activeTag ? "primary" : "default"}
-                        variant={!activeTag ? "filled" : "outlined"}
-                        sx={{ fontWeight: !activeTag ? 500 : 300 }}
-                    />
+                <div className="tag-filter" aria-label="Filtrer par tag">
+                    <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ minHeight: "auto", padding: 0, width: "auto" }}
+                        onClick={() => selectTag(null)}
+                        aria-current={!activeTag ? "true" : undefined}
+                    >
+                        Tous
+                    </button>
                     {tags.map((tag) => {
-                        const isSelected = activeTag?.toLowerCase() === tag.toLowerCase();
+                        const selected = activeTag?.toLowerCase() === tag.toLowerCase();
                         return (
-                            <Chip
+                            <button
                                 key={tag}
-                                label={`#${tag}`}
-                                size="small"
-                                clickable
-                                onClick={() => handleSelectTag(tag)}
-                                color={isSelected ? "primary" : "default"}
-                                variant={isSelected ? "filled" : "outlined"}
-                                sx={{ fontWeight: isSelected ? 500 : 300 }}
-                            />
+                                type="button"
+                                className="btn btn-secondary"
+                                style={{ minHeight: "auto", padding: 0, width: "auto" }}
+                                onClick={() => selectTag(tag)}
+                                aria-current={selected ? "true" : undefined}
+                            >
+                                {tag}
+                            </button>
                         );
                     })}
-                </Stack>
+                </div>
             )}
 
             {filteredPosts.length === 0 ? (
-                <Box
-                    sx={{
-                        border: "1px dashed",
-                        borderColor: "divider",
-                        borderRadius: 2,
-                        p: { xs: 3, sm: 5 },
-                        textAlign: "center",
-                    }}
-                >
-                    <Typography variant="h6" fontWeight={400} gutterBottom>
-                        {activeTag ? `No posts tagged "#${activeTag}" yet` : "No posts yet"}
-                    </Typography>
-                    <Typography color="text.secondary" fontWeight={300}>
-                        {activeTag
-                            ? "Try another tag or view all articles."
-                            : "Developer articles, notes, and engineering insights are coming soon."}
-                    </Typography>
-                </Box>
+                <p className="muted">
+                    {activeTag ? `Aucun article pour « ${activeTag} ».` : "Aucun article pour le moment."}
+                </p>
             ) : (
-                <Stack spacing={3}>
+                <div className="blog-list">
                     {filteredPosts.map((post) => (
-                        <Box
-                            key={post.slug}
-                            component="article"
-                            sx={{
-                                border: "1px solid",
-                                borderColor: "divider",
-                                borderRadius: 2,
-                                p: { xs: 3, sm: 4 },
-                                transition: "border-color 0.2s ease",
-                                "&:hover": {
-                                    borderColor: "text.secondary",
-                                },
-                            }}
-                        >
-                            <Stack spacing={2}>
-                                <Stack
-                                    direction="row"
-                                    spacing={1.5}
-                                    alignItems="center"
-                                    flexWrap="wrap"
-                                    useFlexGap
-                                    sx={{ color: "text.secondary", fontSize: "0.85rem" }}
-                                >
-                                    <Typography variant="caption" color="text.secondary">
-                                        {formatPostDate(post.date)}
-                                    </Typography>
-                                    <Typography variant="caption" color="text.secondary">
-                                        ·
-                                    </Typography>
-                                    <Typography variant="caption" color="text.secondary">
-                                        {post.readingTime}
-                                    </Typography>
-                                    {post.author && (
-                                        <>
-                                            <Typography variant="caption" color="text.secondary">
-                                                ·
-                                            </Typography>
-                                            <Typography variant="caption" color="text.secondary">
-                                                {post.author}
-                                            </Typography>
-                                        </>
-                                    )}
-                                </Stack>
-
-                                <MuiLink
-                                    component={NextLink}
-                                    href={`/blog/${post.slug}`}
-                                    underline="none"
-                                    color="inherit"
-                                    sx={{
-                                        "&:hover": { color: "primary.main" },
-                                        transition: "color 0.2s ease",
-                                    }}
-                                >
-                                    <Typography variant="h5" fontWeight={400}>
-                                        {post.title}
-                                    </Typography>
-                                </MuiLink>
-
-                                <Typography
-                                    color="text.secondary"
-                                    fontWeight={300}
-                                    lineHeight={1.7}
-                                    maxWidth="46rem"
-                                >
-                                    {post.summary}
-                                </Typography>
-
-                                <Stack
-                                    direction={{ xs: "column", sm: "row" }}
-                                    spacing={2}
-                                    justifyContent="space-between"
-                                    alignItems={{ sm: "center" }}
-                                    pt={0.5}
-                                >
-                                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                                        {post.tags.map((tag) => (
-                                            <Chip
-                                                key={tag}
-                                                label={`#${tag}`}
-                                                size="small"
-                                                clickable
-                                                onClick={() => handleSelectTag(tag)}
-                                                sx={{
-                                                    fontWeight: 300,
-                                                    bgcolor: "action.hover",
-                                                    color: "text.secondary",
-                                                }}
-                                            />
-                                        ))}
-                                    </Stack>
-
-                                    <MuiLink
-                                        component={NextLink}
-                                        href={`/blog/${post.slug}`}
-                                        underline="hover"
-                                        fontWeight={400}
-                                        color="primary"
-                                        sx={{ whiteSpace: "nowrap" }}
+                        <article key={post.slug} className="blog-item">
+                            <div className="blog-item__meta">
+                                {formatPostDate(post.date)} · {post.readingTime}
+                                {post.author ? ` · ${post.author}` : ""}
+                            </div>
+                            <h2>
+                                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                            </h2>
+                            <p>{post.summary}</p>
+                            <div className="blog-item__tags">
+                                {post.tags.map((tag) => (
+                                    <button
+                                        key={tag}
+                                        type="button"
+                                        className="btn btn-secondary"
+                                        style={{ minHeight: "auto", padding: 0, width: "auto" }}
+                                        onClick={() => selectTag(tag)}
                                     >
-                                        Read article →
-                                    </MuiLink>
-                                </Stack>
-                            </Stack>
-                        </Box>
+                                        {tag}
+                                    </button>
+                                ))}
+                                <Link href={`/blog/${post.slug}`}>Lire →</Link>
+                            </div>
+                        </article>
                     ))}
-                </Stack>
+                </div>
             )}
-        </Stack>
+        </div>
     );
 }
 
