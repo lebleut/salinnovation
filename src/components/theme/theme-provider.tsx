@@ -1,28 +1,30 @@
 "use client";
 
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
 
 const theme = createTheme({
-    cssVariables: {
-        colorSchemeSelector: "media",
-    },
-    colorSchemes: {
-        light: true,
-        dark: true,
+    palette: {
+        mode: "light",
+        primary: { main: "#0a5c63" },
+        secondary: { main: "#e85d04" },
+        text: { primary: "#0b1520", secondary: "#5a6b78" },
+        background: { default: "#eef2f5", paper: "#f7f9fb" },
+        divider: "#c5d0d8",
     },
     typography: {
-        fontFamily: "Arial, Helvetica, sans-serif",
+        fontFamily: "Manrope, system-ui, sans-serif",
+        h1: { fontFamily: "Syne, system-ui, sans-serif" },
+        h2: { fontFamily: "Syne, system-ui, sans-serif" },
+        h3: { fontFamily: "Syne, system-ui, sans-serif" },
+        h4: { fontFamily: "Syne, system-ui, sans-serif" },
+        h5: { fontFamily: "Syne, system-ui, sans-serif" },
+        h6: { fontFamily: "Syne, system-ui, sans-serif" },
     },
+    shape: { borderRadius: 6 },
 });
 
 function AppThemeProvider({ children }: { children: React.ReactNode }) {
-    return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline enableColorScheme />
-            {children}
-        </ThemeProvider>
-    );
+    return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
 }
 
 export default AppThemeProvider;

@@ -1,70 +1,74 @@
 "use client";
 
-import { Box, Link as MuiLink, Stack } from "@mui/material";
-import NextLink from "next/link";
+import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import logo from "../../../public/images/logo.png";
+import { LINKEDIN_URL } from "@/src/content/offerings";
 
 const navItems = [
     { href: "/", label: "Home", exact: true },
     { href: "/products", label: "Products" },
+    { href: "/services", label: "Services" },
     { href: "/blog", label: "Blog" },
-    { href: "/contact-us", label: "Contact Us" },
+    { href: "/contact-us", label: "Contact" },
 ];
 
 function isNavActive(pathname: string, href: string, exact?: boolean) {
     if (exact) {
         return pathname === href;
     }
-
     return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function getNavLinkSx(active: boolean) {
-    return {
-        color: "inherit",
-        fontWeight: active ? 600 : 400,
-        opacity: active ? 1 : 0.72,
-        pb: 0.25,
-        borderBottom: "2px solid",
-        borderColor: active ? "currentColor" : "transparent",
-        transition: "opacity 0.2s ease, border-color 0.2s ease",
-        "&:hover": {
-            opacity: 1,
-        },
-    };
 }
 
 function Header() {
     const pathname = usePathname();
+    const [open, setOpen] = useState(false);
 
     return (
-        <Box component={"header"} py={2}>
-            <Stack direction={"row"} alignItems={"center"} justifyContent={"space-between"}>
-                <NextLink href="/">
-                    <img className="logo" src={logo.src} alt="SALI Innovation" width={"80px"} />
-                </NextLink>
+        <header className="site-header">
+            <div className="container site-header__inner">
+                <Link href="/" className="site-logo" onClick={() => setOpen(false)}>
+                    <Image src={logo} alt="" width={80} height={80} className="logo" priority />
+                    <span>SALI Innovation</span>
+                </Link>
 
-                <Stack direction={"row"} spacing={2}>
+                <button
+                    type="button"
+                    className="nav-toggle"
+                    aria-expanded={open}
+                    aria-controls="site-nav"
+                    onClick={() => setOpen((value) => !value)}
+                >
+                    Menu
+                </button>
+
+                <nav id="site-nav" className={`site-nav${open ? " is-open" : ""}`} aria-label="Primary">
                     {navItems.map(({ href, label, exact }) => {
                         const active = isNavActive(pathname ?? "", href, exact);
-
                         return (
-                            <MuiLink
+                            <Link
                                 key={href}
-                                component={NextLink}
                                 href={href}
-                                underline="none"
-                                sx={getNavLinkSx(active)}
                                 aria-current={active ? "page" : undefined}
+                                onClick={() => setOpen(false)}
                             >
                                 {label}
-                            </MuiLink>
+                            </Link>
                         );
                     })}
-                </Stack>
-            </Stack>
-        </Box>
+                    <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                    >
+                        LinkedIn
+                    </a>
+                </nav>
+            </div>
+        </header>
     );
 }
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Divider, Link as MuiLink, Stack, Typography } from "@mui/material";
+import AppThemeProvider from "@/src/components/theme/theme-provider";
 
 interface MarkdownContentProps {
     content: string;
@@ -339,4 +340,12 @@ function MarkdownContent({ content }: MarkdownContentProps) {
     );
 }
 
-export default MarkdownContent;
+function MarkdownContentWithTheme(props: MarkdownContentProps) {
+    return (
+        <AppThemeProvider>
+            <MarkdownContent {...props} />
+        </AppThemeProvider>
+    );
+}
+
+export default MarkdownContentWithTheme;

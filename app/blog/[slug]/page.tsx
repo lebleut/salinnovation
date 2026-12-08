@@ -1,6 +1,5 @@
-import { Box, Chip, Divider, Link as MuiLink, Stack, Typography } from "@mui/material";
 import type { Metadata } from "next";
-import NextLink from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import MarkdownContent from "@/src/components/blog/markdown-content";
 import { getAllPosts, getPostBySlug } from "@/src/lib/blog";
@@ -21,13 +20,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: BlogPostPageProps): Metadata {
     const post = getPostBySlug(params.slug);
     if (!post) {
-        return {
-            title: "Post Not Found | SALI Innovation",
-        };
+        return { title: "Post not found" };
     }
 
     return {
-        title: `${post.title} | Developer Blog | SALI Innovation`,
+        title: post.title,
         description: post.summary,
     };
 }
@@ -40,78 +37,20 @@ function BlogPostPage({ params }: BlogPostPageProps) {
     }
 
     return (
-        <Stack spacing={4} maxWidth="48rem">
-            <Box>
-                <MuiLink
-                    component={NextLink}
-                    href="/blog"
-                    underline="hover"
-                    color="text.secondary"
-                    sx={{ fontSize: "0.9rem" }}
-                >
-                    ← Back to Developer Blog
-                </MuiLink>
-            </Box>
-
-            <Stack spacing={2}>
-                <Typography variant="h3" component="h1" fontWeight={300} lineHeight={1.2}>
-                    {post.title}
-                </Typography>
-
-                <Stack
-                    direction="row"
-                    spacing={1.5}
-                    alignItems="center"
-                    flexWrap="wrap"
-                    useFlexGap
-                    sx={{ color: "text.secondary" }}
-                >
-                    <Typography variant="body2" color="text.secondary" fontWeight={300}>
-                        {formatPostDate(post.date)}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        ·
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" fontWeight={300}>
-                        {post.readingTime}
-                    </Typography>
-                    {post.author && (
-                        <>
-                            <Typography variant="body2" color="text.secondary">
-                                ·
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary" fontWeight={300}>
-                                {post.author}
-                            </Typography>
-                        </>
-                    )}
-                </Stack>
-
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                    {post.tags.map((tag) => (
-                        <Chip
-                            key={tag}
-                            component={NextLink}
-                            href={`/blog?tag=${encodeURIComponent(tag)}`}
-                            label={`#${tag}`}
-                            size="small"
-                            clickable
-                            sx={{
-                                fontWeight: 300,
-                                bgcolor: "action.hover",
-                                color: "text.secondary",
-                            }}
-                        />
-                    ))}
-                </Stack>
-            </Stack>
-
-            <Divider />
-
-            <Box component="article">
+        <article className="article-wrap">
+            <Link href="/blog" className="back-link">
+                ← Back to blog
+            </Link>
+            <h1 className="display">{post.title}</h1>
+            <div className="article-meta">
+                {formatPostDate(post.date)} · {post.readingTime}
+                {post.author ? ` · ${post.author}` : ""}
+                {post.tags.length > 0 ? ` · ${post.tags.join(" · ")}` : ""}
+            </div>
+            <div className="article-body">
                 <MarkdownContent content={post.content} />
-            </Box>
-        </Stack>
+            </div>
+        </article>
     );
 }
 
