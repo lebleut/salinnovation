@@ -12,8 +12,8 @@
   --brand-soft: #d5e8ea;
   --accent: #e85d04;
   --media-scrim: rgba(11, 21, 32, 0.32);
-  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
-  --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
   --radius-sm: 6px;
   --content: 72rem;
   --pad: clamp(1.25rem, 4vw, 2.5rem);

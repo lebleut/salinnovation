@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { Manrope, Syne } from "next/font/google";
+import "@fontsource/syne/600.css";
+import "@fontsource/syne/700.css";
+import "@fontsource/syne/800.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
 import "./globals.css";
 import Header from "@/src/components/header/header";
 import Footer from "@/src/components/footer/footer";
 import RevealInit from "@/src/components/motion/reveal-init";
 import { Analytics } from "@vercel/analytics/next";
-
-const syne = Syne({
-    subsets: ["latin"],
-    variable: "--font-syne",
-    display: "swap",
-    weight: ["600", "700", "800"],
-});
-
-const manrope = Manrope({
-    subsets: ["latin"],
-    variable: "--font-manrope",
-    display: "swap",
-    weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
     title: {
@@ -45,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     }}
                 />
             </head>
-            <body className={`${syne.variable} ${manrope.variable}`}>
+            <body>
                 <div className="site-shell">
                     <Header />
                     <main className="site-main">{children}</main>
