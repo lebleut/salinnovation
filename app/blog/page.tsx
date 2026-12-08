@@ -5,7 +5,7 @@ import { getAllPostMeta, getAllTags } from "@/src/lib/blog";
 
 export const metadata: Metadata = {
     title: "Blog",
-    description: "Notes d’ingénierie et retours d’expérience par SALI Innovation.",
+    description: "Engineering notes and product lessons from SALI Innovation.",
 };
 
 function BlogPage() {
@@ -16,7 +16,7 @@ function BlogPage() {
         <div className="container">
             <div className="page-intro" style={{ paddingInline: 0 }}>
                 <h1 className="display">Blog</h1>
-                <p>Notes techniques, architecture et leçons apprises en construisant des produits.</p>
+                <p>Technical notes, architecture deep dives, and lessons learned building products.</p>
             </div>
             <Suspense fallback={null}>
                 <BlogList posts={posts} tags={tags} />

@@ -38,7 +38,7 @@ function BlogList({ posts, tags }: BlogListProps) {
                         onClick={() => selectTag(null)}
                         aria-current={!activeTag ? "true" : undefined}
                     >
-                        Tous
+                        All
                     </button>
                     {tags.map((tag) => {
                         const selected = activeTag?.toLowerCase() === tag.toLowerCase();
@@ -60,7 +60,7 @@ function BlogList({ posts, tags }: BlogListProps) {
 
             {filteredPosts.length === 0 ? (
                 <p className="muted">
-                    {activeTag ? `Aucun article pour « ${activeTag} ».` : "Aucun article pour le moment."}
+                    {activeTag ? `No posts tagged “${activeTag}”.` : "No posts yet."}
                 </p>
             ) : (
                 <div className="blog-list">
@@ -86,7 +86,7 @@ function BlogList({ posts, tags }: BlogListProps) {
                                         {tag}
                                     </button>
                                 ))}
-                                <Link href={`/blog/${post.slug}`}>Lire →</Link>
+                                <Link href={`/blog/${post.slug}`}>Read →</Link>
                             </div>
                         </article>
                     ))}

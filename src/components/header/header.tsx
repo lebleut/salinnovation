@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import logo from "../../../public/images/logo.png";
+import { LINKEDIN_URL } from "@/src/content/offerings";
 
 const navItems = [
-    { href: "/", label: "Accueil", exact: true },
-    { href: "/products", label: "Produits" },
+    { href: "/", label: "Home", exact: true },
+    { href: "/products", label: "Products" },
+    { href: "/services", label: "Services" },
     { href: "/blog", label: "Blog" },
     { href: "/contact-us", label: "Contact" },
 ];
@@ -42,7 +44,7 @@ function Header() {
                     Menu
                 </button>
 
-                <nav id="site-nav" className={`site-nav${open ? " is-open" : ""}`} aria-label="Navigation principale">
+                <nav id="site-nav" className={`site-nav${open ? " is-open" : ""}`} aria-label="Primary">
                     {navItems.map(({ href, label, exact }) => {
                         const active = isNavActive(pathname ?? "", href, exact);
                         return (
@@ -56,6 +58,14 @@ function Header() {
                             </Link>
                         );
                     })}
+                    <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                    >
+                        LinkedIn
+                    </a>
                 </nav>
             </div>
         </header>

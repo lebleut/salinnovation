@@ -26,12 +26,12 @@ export const metadata: Metadata = {
         template: "%s | SALI Innovation",
     },
     description:
-        "SALI Innovation conçoit des produits numériques utiles — apps familiales et outils WordPress — avec une UX claire et une exécution soignée.",
+        "SALI Innovation builds useful digital products and services — website sysadmin, full-stack development, WordPress extensions, and mobile apps such as LoolyTv.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="fr">
+        <html lang="en">
             <head>
                 <script async src={`https://www.googletagmanager.com/gtag/js?id=G-KP2TV9NQZH`} />
                 <script

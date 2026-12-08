@@ -455,13 +455,20 @@ img {
   max-width: 38rem;
 }
 
+/* Visible by default — only hide when JS enables motion after mount.
+   Prevents blank pages on client-side navigations if observers miss nodes. */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-reveal="on"] .reveal:not(.is-visible) {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-.reveal.is-visible {
+html[data-reveal="on"] .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -796,7 +803,8 @@ img {
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.contact-form select {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -807,7 +815,8 @@ img {
 }
 
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus,
+.contact-form select:focus {
   outline: 2px solid var(--brand);
   outline-offset: 1px;
   border-color: var(--brand);

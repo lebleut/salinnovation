@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: BlogPostPageProps): Metadata {
     const post = getPostBySlug(params.slug);
     if (!post) {
-        return { title: "Article introuvable" };
+        return { title: "Post not found" };
     }
 
     return {
@@ -39,7 +39,7 @@ function BlogPostPage({ params }: BlogPostPageProps) {
     return (
         <article className="article-wrap">
             <Link href="/blog" className="back-link">
-                ← Retour au blog
+                ← Back to blog
             </Link>
             <h1 className="display">{post.title}</h1>
             <div className="article-meta">

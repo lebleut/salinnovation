@@ -1,9 +1,10 @@
 import ContactFormWrapper from "@/src/components/contact/contact-form-wrapper";
 import type { Metadata } from "next";
+import { LINKEDIN_URL } from "@/src/content/offerings";
 
 export const metadata: Metadata = {
     title: "Contact",
-    description: "Écrire à SALI Innovation — projets produit, WordPress, apps.",
+    description: "Contact SALI Innovation about products, WordPress, sysadmin, full-stack, or mobile apps.",
 };
 
 function ContactUs() {
@@ -13,14 +14,20 @@ function ContactUs() {
                 <div className="contact-copy">
                     <h1 className="display">Contact</h1>
                     <p>
-                        Décrivez votre besoin — produit, plugin WordPress ou app. Réponse à{" "}
+                        Tell us what you need — product, WordPress, operations, or a mobile app. We reply at{" "}
                         <strong>jamel@salinnovation.com</strong>.
                     </p>
                     <ul>
-                        <li>Idée de produit à clarifier et cadrer</li>
-                        <li>Amélioration WordPress / glossaire / éditorial</li>
-                        <li>App famille ou expérience multi-écrans</li>
+                        <li>Website sysadmin and reliability</li>
+                        <li>Full-stack product development</li>
+                        <li>WordPress extensions (including Tooltipy-class work)</li>
+                        <li>Mobile apps and family products</li>
                     </ul>
+                    <p style={{ marginTop: "1.5rem" }}>
+                        <a className="product-row__link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                            SALI Innovation on LinkedIn →
+                        </a>
+                    </p>
                 </div>
                 <div className="contact-panel">
                     <ContactFormWrapper />

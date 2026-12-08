@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { contactSubjects } from "@/src/content/offerings";
 
 type FormState = {
     name: string;
@@ -28,7 +29,7 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-    const updateField = (field: keyof FormState) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const updateField = (field: keyof FormState) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setForm((current) => ({ ...current, [field]: event.target.value }));
         if (feedback) {
             setFeedback(null);
@@ -52,18 +53,18 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
             const data = (await response.json()) as { error?: string; success?: boolean };
 
             if (!response.ok) {
-                throw new Error(data.error ?? "Impossible d’envoyer votre message.");
+                throw new Error(data.error ?? "Unable to send your message.");
             }
 
             setForm(initialFormState);
             setFeedback({
                 type: "success",
-                message: "Message envoyé. Nous vous répondrons rapidement.",
+                message: "Your message has been sent. We'll get back to you soon.",
             });
         } catch (error) {
             setFeedback({
                 type: "error",
-                message: error instanceof Error ? error.message : "Impossible d’envoyer votre message.",
+                message: error instanceof Error ? error.message : "Unable to send your message.",
             });
         } finally {
             setIsSubmitting(false);
@@ -83,7 +84,7 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
 
             <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))" }}>
                 <label>
-                    Nom
+                    Name
                     <input
                         name="name"
                         value={form.name}
@@ -94,7 +95,7 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
                     />
                 </label>
                 <label>
-                    E-mail
+                    Email
                     <input
                         name="email"
                         type="email"
@@ -108,14 +109,23 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
             </div>
 
             <label>
-                Sujet
-                <input
+                Subject / service
+                <select
                     name="subject"
                     value={form.subject}
                     onChange={updateField("subject")}
                     required
                     disabled={isSubmitting}
-                />
+                >
+                    <option value="" disabled>
+                        Select a topic
+                    </option>
+                    {contactSubjects.map((item) => (
+                        <option key={item.value} value={item.value}>
+                            {item.label}
+                        </option>
+                    ))}
+                </select>
             </label>
 
             <label>
@@ -144,19 +154,19 @@ function ContactForm({ recaptchaReady, getRecaptchaToken }: ContactFormProps) {
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={isSubmitting || !recaptchaReady}>
-                {isSubmitting ? "Envoi…" : "Envoyer"}
+                {isSubmitting ? "Sending…" : "Send message"}
             </button>
 
             <p className="form-note">
-                Ce site est protégé par reCAPTCHA.{" "}
+                This site is protected by reCAPTCHA.{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-                    Confidentialité
+                    Privacy Policy
                 </a>{" "}
-                et{" "}
+                and{" "}
                 <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
-                    Conditions
+                    Terms of Service
                 </a>{" "}
-                Google.
+                apply.
             </p>
         </form>
     );
