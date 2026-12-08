@@ -13,16 +13,6 @@ export default function Home() {
         <>
             <section className="hero" aria-label="SALI Innovation introduction">
                 <div className="hero__media" aria-hidden />
-                <div className="hero__stage" aria-hidden>
-                    <div className="hero__devices">
-                        <div className="device device--tablet">
-                            <div className="device__screen" />
-                        </div>
-                        <div className="device device--panel">
-                            <div className="device__screen" />
-                        </div>
-                    </div>
-                </div>
                 <div className="hero__content">
                     <p className="display hero__brand">SALI Innovation</p>
                     <h1 className="display hero__headline">Digital products and services that make sense on day one.</h1>

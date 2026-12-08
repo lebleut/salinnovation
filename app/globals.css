@@ -279,95 +279,6 @@ img {
   background: linear-gradient(180deg, rgba(11, 21, 32, 0.25) 0%, rgba(11, 21, 32, 0.55) 55%, rgba(11, 21, 32, 0.78) 100%);
 }
 
-.hero__stage {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.hero__devices {
-  width: min(92vw, 64rem);
-  height: min(58vh, 28rem);
-  position: relative;
-  transform: scale(1);
-  animation: hero-drift 22s ease-in-out infinite alternate;
-}
-
-.device {
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(247, 249, 251, 0.08);
-  backdrop-filter: blur(2px);
-  overflow: hidden;
-}
-
-.device--tablet {
-  width: min(48%, 22rem);
-  aspect-ratio: 4 / 3;
-  left: 8%;
-  top: 18%;
-  border-radius: 1rem;
-  box-shadow: none;
-}
-
-.device--panel {
-  width: min(42%, 20rem);
-  aspect-ratio: 16 / 11;
-  right: 10%;
-  bottom: 8%;
-  border-radius: 0.75rem;
-}
-
-.device__screen {
-  position: absolute;
-  inset: 8%;
-  border-radius: 0.35rem;
-  background:
-    linear-gradient(160deg, rgba(245, 248, 250, 0.18), rgba(10, 92, 99, 0.35)),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 18px,
-      rgba(255, 255, 255, 0.05) 18px,
-      rgba(255, 255, 255, 0.05) 19px
-    );
-}
-
-.device--tablet .device__screen::before {
-  content: "LoolyTv";
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.device--panel .device__screen::before {
-  content: "Tooltipy";
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.device--panel .device__screen::after {
-  content: "";
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  top: 3rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: rgba(232, 93, 4, 0.55);
-  box-shadow: 0 1.1rem 0 rgba(255, 255, 255, 0.12), 0 2.2rem 0 rgba(255, 255, 255, 0.08);
-}
-
 .hero__content {
   position: relative;
   z-index: 2;
@@ -424,15 +335,6 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes hero-drift {
-  from {
-    transform: scale(1) translateY(0);
-  }
-  to {
-    transform: scale(1.04) translateY(-1.5%);
   }
 }
 
@@ -866,32 +768,8 @@ html[data-reveal="on"] .reveal.is-visible {
     min-height: 100svh;
   }
 
-  .hero__stage {
-    align-items: start;
-    padding-top: 4.5rem;
-    opacity: 0.35;
-  }
-
-  .hero__devices {
-    height: 11rem;
-    width: 100%;
-  }
-
-  .device--tablet {
-    width: 42%;
-    left: 6%;
-    top: 0;
-  }
-
-  .device--panel {
-    width: 40%;
-    right: 6%;
-    bottom: auto;
-    top: 2.5rem;
-  }
-
   .hero__content {
-    padding-top: 8.5rem;
+    padding-top: 6.5rem;
     padding-bottom: 3.25rem;
   }
 
@@ -915,7 +793,6 @@ html[data-reveal="on"] .reveal.is-visible {
     scroll-behavior: auto;
   }
 
-  .hero__devices,
   .hero__brand,
   .hero__headline,
   .hero__support,
