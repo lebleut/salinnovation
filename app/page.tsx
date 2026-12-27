@@ -5,7 +5,7 @@ import NextLink from "next/link";
 export const metadata: Metadata = {
     title: "SALI Innovation | WordPress, apps and digital products",
     description:
-        "SALI Innovation creates digital products, WordPress plugins, and family-friendly apps such as LoolyTv, with a focus on user experience, quality, and practical product development.",
+        "SALI Innovation creates digital products, WordPress plugins, and apps such as LoolyTv and SaliWallet, with a focus on user experience, quality, and practical product development.",
 };
 
 const services = [
@@ -19,7 +19,7 @@ const services = [
     },
     {
         title: "Apps & family products",
-        text: "We build products designed for real families and real users, with thoughtful UX, clarity, and safe digital experiences.",
+        text: "We build products designed for real families and real users, with thoughtful UX, clarity, and safe digital experiences such as LoolyTv and SaliWallet.",
     },
 ];
 
@@ -142,8 +142,8 @@ export default function Home() {
                         Featured work
                     </Typography>
 
-                    <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
-                        <Card sx={{ flex: 1, border: "1px solid", borderColor: "divider" }}>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={3} useFlexGap flexWrap="wrap">
+                        <Card sx={{ flex: "1 1 18rem", border: "1px solid", borderColor: "divider" }}>
                             <CardContent sx={{ p: 3 }}>
                                 <Typography variant="h4" component="h3" gutterBottom>
                                     LoolyTv
@@ -165,7 +165,29 @@ export default function Home() {
                             </CardContent>
                         </Card>
 
-                        <Card sx={{ flex: 1, border: "1px solid", borderColor: "divider" }}>
+                        <Card sx={{ flex: "1 1 18rem", border: "1px solid", borderColor: "divider" }}>
+                            <CardContent sx={{ p: 3 }}>
+                                <Typography variant="h4" component="h3" gutterBottom>
+                                    SaliWallet
+                                </Typography>
+                                <Typography color="text.secondary" fontWeight={300} lineHeight={1.7}>
+                                    A private Android notebook for daily expenses and income, currently in development.
+                                    Entries stay on the device, with no account and no ads.
+                                </Typography>
+                                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 2 }}>
+                                    {["Android", "Finance", "Privacy", "UX"].map((tag) => (
+                                        <Chip key={tag} label={tag} size="small" sx={{ bgcolor: "action.hover" }} />
+                                    ))}
+                                </Stack>
+                                <Box sx={{ mt: 2 }}>
+                                    <Link component={NextLink} href="/saliwallet/privacy" underline="hover">
+                                        Privacy policy →
+                                    </Link>
+                                </Box>
+                            </CardContent>
+                        </Card>
+
+                        <Card sx={{ flex: "1 1 18rem", border: "1px solid", borderColor: "divider" }}>
                             <CardContent sx={{ p: 3 }}>
                                 <Typography variant="h4" component="h3" gutterBottom>
                                     Tooltipy

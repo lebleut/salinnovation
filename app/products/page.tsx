@@ -1,10 +1,55 @@
 import { Box, Chip, Link, Stack, Typography } from "@mui/material";
 import type { Metadata } from "next";
+import NextLink from "next/link";
+import GooglePlayComingSoon from "@/src/components/products/google-play-coming-soon";
 
 export const metadata: Metadata = {
     title: "Our Products | SALI Innovation",
-    description: "Discover apps built by SALI Innovation, including LoolyTv — curated kids video for Android.",
+    description:
+        "Discover apps built by SALI Innovation, including LoolyTv — curated kids video for Android — and SaliWallet, a private daily expense tracker.",
 };
+
+type ProductLink = {
+    href: string;
+    label: string;
+    external?: boolean;
+};
+
+const products: {
+    name: string;
+    tags: string[];
+    description: string;
+    bullets: string[];
+    links: ProductLink[];
+    comingSoonOnPlay: boolean;
+}[] = [
+    {
+        name: "LoolyTv",
+        tags: ["Application", "Kids", "Education", "TV"],
+        description:
+            "LoolyTv brings carefully curated kids videos to Android phones, tablets, and TV. A calm, ad-free experience where parents choose the content and kids explore freely — no wild scrolling, no surprises.",
+        bullets: [
+            "Curated Made for Kids catalog, reviewed by our team",
+            "Family library that syncs across phone, tablet, and TV",
+            "No ads — built for families, with parents in control",
+        ],
+        links: [{ href: "https://www.loolytv.com/", label: "loolytv.com →", external: true }],
+        comingSoonOnPlay: true,
+    },
+    {
+        name: "SaliWallet",
+        tags: ["Application", "Android", "Finance", "Privacy"],
+        description:
+            "SaliWallet is a daily expense and income notebook for Android, currently in development. Track spending quickly, organize categories, and keep the journal on your device — no account, no ads, no cloud sync.",
+        bullets: [
+            "Fast entry for expenses and income, with categories, subcategories, and items",
+            "Period views, calendars, and charts that stay on the phone",
+            "Data remains on the device; export a JSON or CSV backup when you choose",
+        ],
+        links: [{ href: "/saliwallet/privacy", label: "Privacy policy →" }],
+        comingSoonOnPlay: true,
+    },
+];
 
 function Products() {
     return (
@@ -18,106 +63,82 @@ function Products() {
                 </Typography>
             </Stack>
 
-            <Box
-                sx={{
-                    border: "1px solid",
-                    borderColor: "divider",
-                    borderRadius: 2,
-                    p: { xs: 3, sm: 4 },
-                }}
-            >
-                <Stack spacing={3}>
-                    <Stack spacing={1}>
-                        <Typography variant="h4" fontWeight={400}>
-                            LoolyTv
+            {products.map((product) => (
+                <Box
+                    key={product.name}
+                    sx={{
+                        border: "1px solid",
+                        borderColor: "divider",
+                        borderRadius: 2,
+                        p: { xs: 3, sm: 4 },
+                    }}
+                >
+                    <Stack spacing={3}>
+                        <Stack spacing={1}>
+                            <Typography variant="h4" fontWeight={400}>
+                                {product.name}
+                            </Typography>
+                            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                                {product.tags.map((tag) => (
+                                    <Chip
+                                        key={tag}
+                                        label={tag}
+                                        size="small"
+                                        sx={{
+                                            fontWeight: 300,
+                                            bgcolor: "action.hover",
+                                            color: "text.secondary",
+                                        }}
+                                    />
+                                ))}
+                            </Stack>
+                        </Stack>
+
+                        <Typography color="text.secondary" fontWeight={300} lineHeight={1.7} maxWidth="36rem">
+                            {product.description}
                         </Typography>
-                        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                            {["Application", "Kids", "Education", "TV"].map((tag) => (
-                                <Chip
-                                    key={tag}
-                                    label={tag}
-                                    size="small"
-                                    sx={{
-                                        fontWeight: 300,
-                                        bgcolor: "action.hover",
-                                        color: "text.secondary",
-                                    }}
-                                />
+
+                        <Stack component="ul" spacing={0.75} sx={{ m: 0, pl: 2.5, color: "text.secondary" }}>
+                            {product.bullets.map((bullet) => (
+                                <Typography key={bullet} component="li" variant="body2" fontWeight={300}>
+                                    {bullet}
+                                </Typography>
                             ))}
                         </Stack>
+
+                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
+                            {product.links.map((link) =>
+                                link.external ? (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        underline="hover"
+                                        fontWeight={400}
+                                        color="primary"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                ) : (
+                                    <Link
+                                        key={link.href}
+                                        component={NextLink}
+                                        href={link.href}
+                                        underline="hover"
+                                        fontWeight={400}
+                                        color="primary"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                ),
+                            )}
+
+                            {product.comingSoonOnPlay ? <GooglePlayComingSoon /> : null}
+                        </Stack>
                     </Stack>
-
-                    <Typography color="text.secondary" fontWeight={300} lineHeight={1.7} maxWidth="36rem">
-                        LoolyTv brings carefully curated kids videos to Android phones, tablets, and TV. A calm,
-                        ad-free experience where parents choose the content and kids explore freely — no wild
-                        scrolling, no surprises.
-                    </Typography>
-
-                    <Stack component="ul" spacing={0.75} sx={{ m: 0, pl: 2.5, color: "text.secondary" }}>
-                        <Typography component="li" variant="body2" fontWeight={300}>
-                            Curated Made for Kids catalog, reviewed by our team
-                        </Typography>
-                        <Typography component="li" variant="body2" fontWeight={300}>
-                            Family library that syncs across phone, tablet, and TV
-                        </Typography>
-                        <Typography component="li" variant="body2" fontWeight={300}>
-                            No ads — built for families, with parents in control
-                        </Typography>
-                    </Stack>
-
-                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
-                        <Link
-                            href="https://www.loolytv.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            underline="hover"
-                            fontWeight={400}
-                            color="primary"
-                        >
-                            loolytv.com →
-                        </Link>
-
-                        <Box
-                            aria-disabled
-                            title="Coming soon on Google Play"
-                            sx={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: 1,
-                                px: 2,
-                                py: 0.75,
-                                borderRadius: 1,
-                                border: "1px solid",
-                                borderColor: "divider",
-                                color: "text.secondary",
-                                cursor: "not-allowed",
-                                opacity: 0.7,
-                                userSelect: "none",
-                                width: "fit-content",
-                            }}
-                        >
-                            <Box
-                                component="svg"
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                aria-hidden
-                                sx={{ width: 18, height: 18, flexShrink: 0 }}
-                            >
-                                <path
-                                    fill="currentColor"
-                                    d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12 3.84 21.85C3.34 21.61 3 21.09 3 20.5m13.81-5.38L6.05 21.34 14.54 12.85 16.81 15.12m3.35-4.31c.34.27.59.69.59 1.19s-.25.92-.59 1.19l-2.27 1.31-2.5-2.5 2.27-1.31 2.5 2.5M6.05 2.66l10.76 6.22-2.27 2.27L6.05 2.66Z"
-                                />
-                            </Box>
-                            <Typography variant="body2" color="inherit">
-                                Google Play
-                            </Typography>
-                            <Typography variant="caption" color="inherit" sx={{ opacity: 0.8 }}>
-                                Coming soon
-                            </Typography>
-                        </Box>
-                    </Stack>
-                </Stack>
-            </Box>
+                </Box>
+            ))}
         </Stack>
     );
 }
